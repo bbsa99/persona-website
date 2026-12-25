@@ -161,6 +161,10 @@ nav {
     margin-bottom: 0;
 }
 
+.menu li:last-child {
+    margin-left: auto;
+}
+
 .menu a {
     display: inline-block;
     padding: 8px 12px;
@@ -188,6 +192,10 @@ nav {
 
 .career-list li {
     margin-bottom: 8px;
+}
+
+#career-interests li:first-child {
+    font-weight: 700;
 }
 
 .course-grid {
@@ -282,6 +290,103 @@ footer {
     text-align: center;
 }
 
+/* ===== interaction and advanced styling ===== */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+header h1 {
+    animation: rise 0.8s ease-out;
+}
+
+header h2 {
+    color: rgba(255, 255, 255, 0.9);
+    font-style: italic;
+    text-transform: uppercase;
+}
+
+.menu a,
+.career-card,
+.course-grid section,
+input[type="submit"],
+input[type="reset"] {
+    transition: background-color 0.3s ease-out, color 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.menu a:hover,
+.menu a:focus-visible {
+    transform: translateY(-2px);
+}
+
+.career-card,
+.course-grid section {
+    box-shadow: 0 4px 16px rgba(36, 84, 166, 0.08);
+}
+
+.career-card:hover,
+.course-grid section:hover {
+    transform: translateY(-4px);
+}
+
+.menu .current::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 6px;
+    border-radius: 50%;
+    background-color: var(--brand);
+}
+
+footer p::first-letter {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.career-list {
+    container-type: inline-size;
+}
+
+main {
+    width: min(760px, 100%);
+    margin: 0 auto 16px;
+}
+
+p {
+    max-width: calc(100% - 40px);
+}
+
+@layer base, components, theme;
+
+@layer base {
+    footer p {
+        color: #586378;
+    }
+}
+
+@layer theme {
+    footer p {
+        color: var(--brand-dark);
+    }
+}
+
+@container (max-width: 400px) {
+    .career-list {
+        padding-left: 16px;
+    }
+
+    .career-list li {
+        margin-bottom: 12px;
+    }
+}
+
 @media (min-width: 700px) {
     .career-list {
         grid-template-columns: repeat(2, 1fr);
@@ -310,6 +415,10 @@ footer {
     .menu {
         flex-direction: column;
         gap: 8px;
+    }
+
+    .menu li:last-child {
+        margin-left: 0;
     }
 
     .menu a {
@@ -346,5 +455,17 @@ footer {
     th,
     td {
         padding: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    header h1,
+    .menu a,
+    .career-card,
+    .course-grid section,
+    input[type="submit"],
+    input[type="reset"] {
+        animation: none;
+        transition: none;
     }
 }
