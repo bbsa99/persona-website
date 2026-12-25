@@ -16,6 +16,12 @@ body {
     width: min(960px, 100%);
     margin: 0 auto;
     padding: 24px 16px;
+    display: grid;
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "footer";
     background-color: var(--background);
     color: var(--text);
     font-family: Arial, sans-serif;
@@ -23,6 +29,7 @@ body {
 }
 
 header {
+    grid-area: header;
     position: relative;
     min-height: 120px;
     padding: 16px;
@@ -89,6 +96,7 @@ li {
 
 /* ===== content cards ===== */
 main {
+    grid-area: main;
     padding: 16px;
     margin-bottom: 16px;
     border: 1px solid var(--line);
@@ -128,6 +136,10 @@ img {
 
 /* ===== navigation ===== */
 nav {
+    grid-area: nav;
+    position: sticky;
+    top: 0;
+    z-index: 10;
     padding: 8px 16px;
     margin-bottom: 16px;
     border: 1px solid var(--line);
@@ -161,8 +173,178 @@ nav {
     color: #17478f;
 }
 
+.menu .current {
+    border-bottom: 2px solid var(--brand);
+}
+
+.career-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 0;
+    padding: 16px 16px 16px 40px;
+    list-style-type: square;
+}
+
+.career-list li {
+    margin-bottom: 8px;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.course-grid section {
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background-color: var(--surface);
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    text-align: left;
+}
+
+th {
+    background-color: #eef2f6;
+}
+
+tr:nth-child(even) {
+    background-color: #f6f8fb;
+}
+
+fieldset {
+    max-width: 520px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+legend {
+    padding: 0 8px;
+    color: var(--brand-dark);
+    font-weight: 700;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    max-width: 420px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+}
+
+input:focus,
+textarea:focus {
+    border: 2px solid var(--brand);
+    outline: none;
+}
+
+input[type="submit"],
+input[type="reset"] {
+    width: auto;
+    padding: 10px 20px;
+    border: 1px solid var(--brand);
+    border-radius: 8px;
+    background-color: var(--brand);
+    color: white;
+    font-weight: 700;
+}
+
 footer {
+    grid-area: footer;
     padding: 12px 16px;
     border-top: 1px solid var(--line);
     text-align: center;
+}
+
+@media (min-width: 700px) {
+    .career-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px 8px;
+    }
+
+    header,
+    nav,
+    main {
+        padding: 12px;
+    }
+
+    nav {
+        top: 0;
+    }
+
+    .menu {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .menu a {
+        width: 100%;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: clamp(1.5rem, 8vw, 2rem);
+    }
+
+    h2 {
+        font-size: 1.25rem;
+    }
+
+    .career-card,
+    .course-grid section {
+        padding: 12px;
+    }
+
+    .cloud-image {
+        width: 100%;
+        height: 220px;
+    }
+
+    .career-list {
+        grid-template-columns: 1fr;
+    }
+
+    fieldset {
+        padding: 12px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
 }
